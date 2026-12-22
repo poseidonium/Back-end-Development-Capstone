@@ -1,0 +1,8 @@
+.git
+db.sqlite3
+*.sqlite3
+__pycache__
+*.pyc
+*.txt
+!requirements.txt
+.env

@@ -43,23 +43,19 @@ def index(request):
 
 
 def songs(request):
-    songs = [{
-        "id": 1,
-        "title": "duis faucibus accumsan odio curabitur convallis",
-        "lyrics": "Morbi non lectus. Aliquam sit amet diam in magna bibendum imperdiet. Nullam orci pede, venenatis non, sodales sed, tincidunt eu, felis."
-    }]
-    return render(request, "songs.html", {"songs": songs})
+    response = req.get("http://songs:3000/song", timeout=30)
+    response.raise_for_status()
+    songs = response.json()
+    return render(request, "songs.html", {"songs": songs["songs"]})
 
 
 def photos(request):
-    photos = [{
-        "id": 1,
-        "pic_url": "http://dummyimage.com/136x100.png/5fa2dd/ffffff",
-        "event_country": "United States",
-        "event_state": "District of Columbia",
-        "event_city": "Washington",
-        "event_date": "11/16/2022"
-    }]
+    response = req.get(
+        "https://pictures.2iogvq9ltwbz.us-south.codeengine.appdomain.cloud/picture",
+        timeout=30
+    )
+    response.raise_for_status()
+    photos = response.json()
     return render(request, "photos.html", {"photos": photos})
 
 
